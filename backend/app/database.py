@@ -37,8 +37,16 @@ database_url = convert_database_url(settings.database_url)
 engine = create_async_engine(
     database_url,
     echo=False,
-    pool_pre_ping=True,
-    connect_args={"ssl": "require"},
+    pool_pre_ping=True,  # Test connections before using
+    pool_size=5,  # Number of connections to maintain
+    max_overflow=10,  # Max additional connections
+    pool_recycle=3600,  # Recycle connections after 1 hour
+    pool_timeout=30,  # Timeout for getting connection from pool
+    connect_args={
+        "ssl": "require",
+        "timeout": 10,  # Connection timeout in seconds
+        "command_timeout": 10,  # Command timeout in seconds
+    },
 )
 
 async_session_maker = sessionmaker(

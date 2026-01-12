@@ -9,8 +9,10 @@ from app.schemas import AuthRequest, AuthResponse, UserResponse
 from app.utils.jwt import create_access_token
 from app.utils.password import hash_password, verify_password
 from app.middleware.auth import get_current_user
+from app.config import get_settings
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
+settings = get_settings()
 
 
 @router.post("/signup", response_model=AuthResponse, status_code=status.HTTP_201_CREATED)
@@ -48,18 +50,19 @@ async def signup(
     # Create JWT token
     token = create_access_token(user.id, user.email)
 
-    # Set cookie
+    # Set cookie with environment-based security settings
     response.set_cookie(
         key="auth_token",
         value=token,
         httponly=True,
-        secure=False,  # Set to True in production with HTTPS
-        samesite="lax",
+        secure=settings.is_production,  # True in production (HTTPS)
+        samesite="none" if settings.is_production else "lax",  # "none" for cross-origin
         max_age=60 * 60 * 24 * 7,  # 7 days
     )
 
     return AuthResponse(
-        user=UserResponse(id=user.id, email=user.email, name=user.name)
+        user=UserResponse(id=user.id, email=user.email, name=user.name),
+        token=token  # Return token in response body for client-side storage
     )
 
 
@@ -84,18 +87,19 @@ async def signin(
     # Create JWT token
     token = create_access_token(user.id, user.email)
 
-    # Set cookie
+    # Set cookie with environment-based security settings
     response.set_cookie(
         key="auth_token",
         value=token,
         httponly=True,
-        secure=False,  # Set to True in production with HTTPS
-        samesite="lax",
+        secure=settings.is_production,  # True in production (HTTPS)
+        samesite="none" if settings.is_production else "lax",  # "none" for cross-origin
         max_age=60 * 60 * 24 * 7,  # 7 days
     )
 
     return AuthResponse(
-        user=UserResponse(id=user.id, email=user.email, name=user.name)
+        user=UserResponse(id=user.id, email=user.email, name=user.name),
+        token=token  # Return token in response body for client-side storage
     )
 
 
