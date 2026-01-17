@@ -42,11 +42,11 @@ export default function Footer() {
             <h4 className="text-sm font-semibold text-white uppercase tracking-wider">
               Built By
             </h4>
-            <p className="text-sm font-medium text-white">Leeza Sarwar</p>
+            <p className="text-sm font-medium text-white">Syed Babar Ali</p>
             <div className="flex space-x-4">
               {/* LinkedIn */}
               <a
-                href="https://www.linkedin.com/in/leeza-sarwar/"
+                href="https://www.linkedin.com/in/syed-babar-ali-024b431b0/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-blue-400 transition-colors"
@@ -59,7 +59,7 @@ export default function Footer() {
 
               {/* GitHub */}
               <a
-                href="https://github.com/LeezaSarwar"
+                href="https://github.com/BABARSHAH786"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-white transition-colors"
@@ -72,7 +72,7 @@ export default function Footer() {
 
               {/* Portfolio */}
               <a
-                href="https://leezaportfolio.vercel.app/"
+                href="https://babar.techkl.de/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-purple-400 transition-colors"
@@ -84,8 +84,8 @@ export default function Footer() {
               </a>
 
               {/* X/Twitter */}
-              <a
-                href="https://x.com/LeezaSarwar"
+              {/* <a
+                href=""
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-sky-400 transition-colors"
@@ -94,7 +94,7 @@ export default function Footer() {
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                 </svg>
-              </a>
+              </a> */}
             </div>
           </div>
         </div>
@@ -108,12 +108,12 @@ export default function Footer() {
             <p className="text-sm text-gray-500">
               Designed & Developed by{" "}
               <a
-                href="https://leezaportfolio.vercel.app/"
+                href="https://babar.techkl.de/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-blue-400 hover:text-blue-300 transition-colors"
               >
-                Leeza Sarwar
+                Syed Babar Ali
               </a>
             </p>
           </div>

@@ -20,6 +20,11 @@ export interface Task {
   updated_at: string;
 }
 
+export interface AuthResponse {
+  user: User;
+  token?: string;
+}
+
 export interface AuthState {
   user: User | null;
   isLoading: boolean;

@@ -21,7 +21,8 @@ export function useAuth() {
         isLoading: false,
         isAuthenticated: !!user,
       });
-    } catch {
+    } catch (error) {
+      console.error("Session check error:", error);
       setState({
         user: null,
         isLoading: false,
@@ -45,6 +46,13 @@ export function useAuth() {
       router.push("/signin");
     } catch (error) {
       console.error("Sign out error:", error);
+      // Even if sign out fails, clear local state
+      setState({
+        user: null,
+        isLoading: false,
+        isAuthenticated: false,
+      });
+      router.push("/signin");
     }
   }, [router]);
 

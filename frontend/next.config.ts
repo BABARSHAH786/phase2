@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: 'export', // to enable API routes and dynamic functionality
   reactStrictMode: true,
   // Suppress hydration warnings caused by browser extensions
   onDemandEntries: {

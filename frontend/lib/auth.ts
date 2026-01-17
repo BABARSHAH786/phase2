@@ -1,11 +1,6 @@
-import type { User, AuthState } from "@/types";
+import type { User, AuthResponse } from "@/types";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
-
-interface AuthResponse {
-  user: User;
-  token: string;  // JWT token from backend
-}
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://backend-todo-python-render.onrender.com";
 
 // Helper to store token
 function setAuthToken(token: string) {
@@ -38,7 +33,7 @@ export async function signUp(
     headers: {
       "Content-Type": "application/json",
     },
-    credentials: "include",
+    // Remove credentials: "include" to avoid cookie dependency
     body: JSON.stringify({ email, password }),
   });
 
@@ -48,7 +43,12 @@ export async function signUp(
   }
 
   const data: AuthResponse = await response.json();
-  setAuthToken(data.token);  // Store token in localStorage
+
+  // Store the JWT token in localStorage
+  if (data.token) {
+    setAuthToken(data.token);
+  }
+
   return data;
 }
 
@@ -61,7 +61,7 @@ export async function signIn(
     headers: {
       "Content-Type": "application/json",
     },
-    credentials: "include",
+    // Remove credentials: "include" to avoid cookie dependency
     body: JSON.stringify({ email, password }),
   });
 
@@ -71,11 +71,17 @@ export async function signIn(
   }
 
   const data: AuthResponse = await response.json();
-  setAuthToken(data.token);  // Store token in localStorage
+
+  // Store the JWT token in localStorage
+  if (data.token) {
+    setAuthToken(data.token);
+  }
+
   return data;
 }
 
 export async function signOut(): Promise<void> {
+  // Get the token to include in the request
   const token = getAuthToken();
   const headers: HeadersInit = {
     "Content-Type": "application/json",
@@ -88,10 +94,10 @@ export async function signOut(): Promise<void> {
   const response = await fetch(`${API_URL}/api/auth/signout`, {
     method: "POST",
     headers,
-    credentials: "include",
+    // Remove credentials: "include" to avoid cookie dependency
   });
 
-  clearAuthToken();  // Clear token from localStorage
+  clearAuthToken(); // Clear stored token
 
   if (!response.ok) {
     const error = await response.json();
@@ -102,7 +108,9 @@ export async function signOut(): Promise<void> {
 export async function getSession(): Promise<User | null> {
   try {
     const token = getAuthToken();
-    const headers: HeadersInit = {};
+    const headers: HeadersInit = {
+      "Content-Type": "application/json",
+    };
 
     if (token) {
       headers["Authorization"] = `Bearer ${token}`;
@@ -110,18 +118,21 @@ export async function getSession(): Promise<User | null> {
 
     const response = await fetch(`${API_URL}/api/auth/session`, {
       headers,
-      credentials: "include",
+      // Remove credentials: "include" to avoid cookie dependency
     });
 
     if (!response.ok) {
-      clearAuthToken();  // Clear invalid token
+      if (response.status === 401) {
+        clearAuthToken();
+      }
       return null;
     }
 
     const data = await response.json();
     return data.user || null;
-  } catch {
-    clearAuthToken();  // Clear token on error
+  } catch (error) {
+    console.error("Session error:", error);
+    clearAuthToken(); // Clear token on error
     return null;
   }
 }

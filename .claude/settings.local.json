@@ -4,7 +4,16 @@
       "Bash(python:*)",
       "mcp__ide__getDiagnostics",
       "Bash(alembic current:*)",
-      "Bash(test:*)"
+      "Bash(test:*)",
+      "Bash(curl -I https://babar22-backend-todo.hf.space/api/auth/signup)",
+      "Bash(curl -I https://babar22-backend-todo.hf.space/health)",
+      "Bash(xcopy:*)",
+      "Bash(copy:*)",
+      "Bash(curl -X POST https://babar22-backend-todo.hf.space/api/auth/signup -H \"Content-Type: application/json\" -d '{\"\"email\"\":\"\"test@example.com\"\",\"\"password\"\":\"\"testpass123\"\"}' -w \"\\\\nHTTP Status: %{http_code}\\\\n\")",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"Fix frontend authentication to use token-based auth\n\n- Store JWT token in localStorage instead of cookies\n- Add Authorization header to all API requests  \n- Handle token storage, retrieval, and clearing properly\n- Fix cross-origin authentication issues\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\")",
+      "Bash(git push:*)",
+      "Bash(git reset:*)"
     ]
   }
 }

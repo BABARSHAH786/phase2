@@ -1,7 +1,7 @@
 import type { Task, TaskCreate, TaskUpdate, ErrorResponse } from "@/types";
 import { getAuthToken } from "./auth";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://backend-todo-python-render.onrender.com";
 
 class ApiError extends Error {
   code: string;
@@ -13,7 +13,7 @@ class ApiError extends Error {
   }
 }
 
-// Helper to get headers with auth token
+// Helper to get headers with JWT token only (no cookie dependency)
 function getAuthHeaders(): HeadersInit {
   const headers: HeadersInit = {
     "Content-Type": "application/json",
@@ -42,7 +42,7 @@ async function handleResponse<T>(response: Response): Promise<T> {
 export async function getTasks(userId: string): Promise<Task[]> {
   const response = await fetch(`${API_URL}/api/${userId}/tasks`, {
     headers: getAuthHeaders(),
-    credentials: "include",
+    // Remove credentials: "include" to avoid cookie dependency
   });
 
   const data = await handleResponse<{ tasks: Task[] }>(response);
@@ -52,7 +52,7 @@ export async function getTasks(userId: string): Promise<Task[]> {
 export async function getTask(userId: string, taskId: number): Promise<Task> {
   const response = await fetch(`${API_URL}/api/${userId}/tasks/${taskId}`, {
     headers: getAuthHeaders(),
-    credentials: "include",
+    // Remove credentials: "include" to avoid cookie dependency
   });
 
   return handleResponse<Task>(response);
@@ -65,7 +65,7 @@ export async function createTask(
   const response = await fetch(`${API_URL}/api/${userId}/tasks`, {
     method: "POST",
     headers: getAuthHeaders(),
-    credentials: "include",
+    // Remove credentials: "include" to avoid cookie dependency
     body: JSON.stringify(data),
   });
 
@@ -80,7 +80,7 @@ export async function updateTask(
   const response = await fetch(`${API_URL}/api/${userId}/tasks/${taskId}`, {
     method: "PUT",
     headers: getAuthHeaders(),
-    credentials: "include",
+    // Remove credentials: "include" to avoid cookie dependency
     body: JSON.stringify(data),
   });
 
@@ -97,7 +97,7 @@ export async function toggleTaskComplete(
     {
       method: "PATCH",
       headers: getAuthHeaders(),
-      credentials: "include",
+      // Remove credentials: "include" to avoid cookie dependency
       body: JSON.stringify({ completed }),
     }
   );
@@ -112,7 +112,7 @@ export async function deleteTask(
   const response = await fetch(`${API_URL}/api/${userId}/tasks/${taskId}`, {
     method: "DELETE",
     headers: getAuthHeaders(),
-    credentials: "include",
+    // Remove credentials: "include" to avoid cookie dependency
   });
 
   if (!response.ok) {
